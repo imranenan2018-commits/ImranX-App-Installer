@@ -1,340 +1,785 @@
+
 @echo off
 setlocal EnableExtensions
+chcp 65001 >nul
 title IMRANx PC APP INSTALLER
 color 0B
-mode con: cols=94 lines=46
 
 set "LOG=%~dp0IMRANx_Install_Log.txt"
 
-if not exist "%LOG%" echo IMRANx PC APP INSTALLER LOG>"%LOG%"
-
-:START
-cls
-echo.
-echo  ============================================================================
-echo                          IMRANx PC APP INSTALLER
-echo  ============================================================================
-echo.
-echo   [01] Google Chrome             [02] VLC Media Player
-echo   [03] 7-Zip                     [04] Visual Studio Code
-echo   [05] Discord                   [06] Spotify
-echo   [07] OBS Studio                [08] Microsoft PowerToys
-echo   [09] Steam                     [10] Epic Games Launcher
-echo   [11] Minecraft Launcher        [12] EA App
-echo   [13] GIMP                      [14] Blender
-echo   [15] Brave Browser             [16] Opera
-echo   [17] Telegram                  [18] WhatsApp
-echo   [19] Zoom                      [20] Microsoft Teams
-echo   [21] Google Drive              [22] Dropbox
-echo   [23] Notepad++                 [24] LibreOffice
-echo   [25] ShareX                    [26] WinRAR
-echo   [27] GitHub Desktop            [28] Docker Desktop
-echo   [29] Malwarebytes              [30] Avast
-echo   [31] AVG                       [32] Bitdefender
-echo   [33] Kaspersky                 [34] ESET
-echo   [35] Avro Keyboard             [36] Mozilla Firefox
-echo   [37] ChatGPT                   [38] Claude
-echo   [39] Gemini                    [40] DeepSeek
-echo   [41] Grok                      [42] Oracle Java SE JDK 25
-echo.
-echo  ----------------------------------------------------------------------------
-echo   [43] INSTALL ALL SOFTWARE
-echo   [44] CHECK WINGET
-echo   [45] OPEN INSTALL LOG
-echo   [0]  EXIT
-echo  ----------------------------------------------------------------------------
-echo.
-
-set "choice="
-set /p "choice=  Enter your choice: "
-
-if "%choice%"=="1"  (call :InstallApp "Google Chrome" "Google.Chrome" & goto AFTER)
-if "%choice%"=="2"  (call :InstallApp "VLC Media Player" "VideoLAN.VLC" & goto AFTER)
-if "%choice%"=="3"  (call :InstallApp "7-Zip" "7zip.7zip" & goto AFTER)
-if "%choice%"=="4"  (call :InstallApp "Visual Studio Code" "Microsoft.VisualStudioCode" & goto AFTER)
-if "%choice%"=="5"  (call :InstallApp "Discord" "Discord.Discord" & goto AFTER)
-if "%choice%"=="6"  (call :InstallApp "Spotify" "Spotify.Spotify" & goto AFTER)
-if "%choice%"=="7"  (call :InstallApp "OBS Studio" "OBSProject.OBSStudio" & goto AFTER)
-if "%choice%"=="8"  (call :InstallApp "Microsoft PowerToys" "Microsoft.PowerToys" & goto AFTER)
-if "%choice%"=="9"  (call :InstallApp "Steam" "Valve.Steam" & goto AFTER)
-if "%choice%"=="10" (call :InstallApp "Epic Games Launcher" "EpicGames.EpicGamesLauncher" & goto AFTER)
-if "%choice%"=="11" (call :InstallApp "Minecraft Launcher" "Mojang.MinecraftLauncher" & goto AFTER)
-if "%choice%"=="12" (call :InstallApp "EA App" "ElectronicArts.EADesktop" & goto AFTER)
-if "%choice%"=="13" (call :InstallApp "GIMP" "GIMP.GIMP" & goto AFTER)
-if "%choice%"=="14" (call :InstallApp "Blender" "BlenderFoundation.Blender" & goto AFTER)
-if "%choice%"=="15" (call :InstallApp "Brave Browser" "Brave.Brave" & goto AFTER)
-if "%choice%"=="16" (call :InstallApp "Opera" "Opera.Opera" & goto AFTER)
-if "%choice%"=="17" (call :InstallApp "Telegram" "Telegram.TelegramDesktop" & goto AFTER)
-if "%choice%"=="18" (call :InstallApp "WhatsApp" "WhatsApp.WhatsApp" & goto AFTER)
-if "%choice%"=="19" (call :InstallApp "Zoom" "Zoom.Zoom" & goto AFTER)
-if "%choice%"=="20" (call :InstallApp "Microsoft Teams" "Microsoft.Teams" & goto AFTER)
-if "%choice%"=="21" (call :InstallApp "Google Drive" "Google.GoogleDrive" & goto AFTER)
-if "%choice%"=="22" (call :InstallApp "Dropbox" "Dropbox.Dropbox" & goto AFTER)
-if "%choice%"=="23" (call :InstallApp "Notepad++" "Notepad++.Notepad++" & goto AFTER)
-if "%choice%"=="24" (call :InstallApp "LibreOffice" "TheDocumentFoundation.LibreOffice" & goto AFTER)
-if "%choice%"=="25" (call :InstallApp "ShareX" "ShareX.ShareX" & goto AFTER)
-if "%choice%"=="26" (call :InstallApp "WinRAR" "RARLab.WinRAR" & goto AFTER)
-if "%choice%"=="27" (call :InstallApp "GitHub Desktop" "GitHub.GitHubDesktop" & goto AFTER)
-if "%choice%"=="28" (call :InstallApp "Docker Desktop" "Docker.DockerDesktop" & goto AFTER)
-if "%choice%"=="29" (call :InstallApp "Malwarebytes" "Malwarebytes.Malwarebytes" & goto AFTER)
-if "%choice%"=="30" (call :InstallApp "Avast" "Avast.Avast" & goto AFTER)
-if "%choice%"=="31" (call :InstallApp "AVG" "AVG.AVG" & goto AFTER)
-if "%choice%"=="32" (call :InstallApp "Bitdefender" "Bitdefender.Bitdefender" & goto AFTER)
-if "%choice%"=="33" (call :InstallApp "Kaspersky" "Kaspersky.Kaspersky" & goto AFTER)
-if "%choice%"=="34" (call :InstallApp "ESET" "ESET.ESET" & goto AFTER)
-if "%choice%"=="35" (call :InstallApp "Avro Keyboard" "OmicronLab.Avro" & goto AFTER)
-if "%choice%"=="36" (call :InstallApp "Mozilla Firefox" "Mozilla.Firefox" & goto AFTER)
-if "%choice%"=="37" (call :InstallStore "ChatGPT" "9PLM9XGG6VKS" & goto AFTER)
-if "%choice%"=="38" (call :OpenPage "Claude" "https://claude.com/download" & goto AFTER)
-if "%choice%"=="39" (call :OpenPage "Gemini" "https://gemini.google.com/app" & goto AFTER)
-if "%choice%"=="40" (call :OpenPage "DeepSeek" "https://chat.deepseek.com/" & goto AFTER)
-if "%choice%"=="41" (call :OpenPage "Grok" "https://grok.com/" & goto AFTER)
-if "%choice%"=="42" (call :InstallOracleJava & goto AFTER)
-
-if "%choice%"=="43" goto INSTALL_ALL
-if "%choice%"=="44" goto CHECK_WINGET
-if "%choice%"=="45" goto OPEN_LOG
-if "%choice%"=="0" goto EXIT
-
-echo.
-echo  Invalid choice! Please try again.
-timeout /t 2 >nul
-goto START
-
-:AFTER
-echo.
-pause
-goto START
-
-:INSTALL_ALL
-cls
-echo.
-echo  ============================================================================
-echo                          INSTALLING ALL SOFTWARE
-echo  ============================================================================
-echo.
-echo  Installing regular applications...
-echo.
-
-call :InstallApp "Google Chrome" "Google.Chrome"
-call :InstallApp "VLC Media Player" "VideoLAN.VLC"
-call :InstallApp "7-Zip" "7zip.7zip"
-call :InstallApp "Visual Studio Code" "Microsoft.VisualStudioCode"
-call :InstallApp "Discord" "Discord.Discord"
-call :InstallApp "Spotify" "Spotify.Spotify"
-call :InstallApp "OBS Studio" "OBSProject.OBSStudio"
-call :InstallApp "Microsoft PowerToys" "Microsoft.PowerToys"
-call :InstallApp "Steam" "Valve.Steam"
-call :InstallApp "Epic Games Launcher" "EpicGames.EpicGamesLauncher"
-call :InstallApp "Minecraft Launcher" "Mojang.MinecraftLauncher"
-call :InstallApp "EA App" "ElectronicArts.EADesktop"
-call :InstallApp "GIMP" "GIMP.GIMP"
-call :InstallApp "Blender" "BlenderFoundation.Blender"
-call :InstallApp "Brave Browser" "Brave.Brave"
-call :InstallApp "Opera" "Opera.Opera"
-call :InstallApp "Telegram" "Telegram.TelegramDesktop"
-call :InstallApp "WhatsApp" "WhatsApp.WhatsApp"
-call :InstallApp "Zoom" "Zoom.Zoom"
-call :InstallApp "Microsoft Teams" "Microsoft.Teams"
-call :InstallApp "Google Drive" "Google.GoogleDrive"
-call :InstallApp "Dropbox" "Dropbox.Dropbox"
-call :InstallApp "Notepad++" "Notepad++.Notepad++"
-call :InstallApp "LibreOffice" "TheDocumentFoundation.LibreOffice"
-call :InstallApp "ShareX" "ShareX.ShareX"
-call :InstallApp "WinRAR" "RARLab.WinRAR"
-call :InstallApp "GitHub Desktop" "GitHub.GitHubDesktop"
-call :InstallApp "Docker Desktop" "Docker.DockerDesktop"
-call :InstallApp "Avro Keyboard" "OmicronLab.Avro"
-call :InstallApp "Mozilla Firefox" "Mozilla.Firefox"
-
-call :InstallStore "ChatGPT" "9PLM9XGG6VKS"
-
-call :OpenPage "Claude" "https://claude.com/download"
-call :OpenPage "Gemini" "https://gemini.google.com/app"
-call :OpenPage "DeepSeek" "https://chat.deepseek.com/"
-call :OpenPage "Grok" "https://grok.com/"
-
-call :InstallOracleJava
-
-echo.
-echo  ----------------------------------------------------------------
-echo  SECURITY SOFTWARE NOTICE
-echo  ----------------------------------------------------------------
-echo  Malwarebytes, Avast, AVG, Bitdefender, Kaspersky and ESET
-echo  were skipped in Install All to avoid antivirus conflicts.
-echo  Choose only the security software you actually need.
-echo.
->>"%LOG%" echo [SKIPPED IN INSTALL ALL] Multiple security products
-
-echo.
-echo  ============================================================================
-echo                          ALL TASKS COMPLETED
-echo  ============================================================================
-echo.
-echo  Installation log:
-echo  %LOG%
-echo.
-pause
-goto START
-
-:InstallApp
-echo.
-echo  ----------------------------------------------------------------
-echo  SOFTWARE: %~1
-echo  PACKAGE:  %~2
-echo  ----------------------------------------------------------------
-
 where winget >nul 2>&1
 if errorlevel 1 (
-    echo  [ERROR] WinGet is not available.
-    >>"%LOG%" echo [ERROR] %~1 - WinGet unavailable
-    exit /b
+ echo.
+ echo [ERROR] WINGET NOT FOUND!
+ echo Install Microsoft App Installer first.
+ pause
+ exit /b
 )
 
-echo  Checking package...
-winget show --id "%~2" --exact --source winget >nul 2>&1
+:: ==================================================
+:: MAIN MENU
+:: ==================================================
 
-if errorlevel 1 (
-    echo  [NOT FOUND] Package ID not found in WinGet.
-    >>"%LOG%" echo [NOT FOUND] %~1 - %~2
-    exit /b
-)
-
-echo  Installing...
-winget install --id "%~2" --exact --source winget --silent --accept-package-agreements --accept-source-agreements
-
-if errorlevel 1 (
-    echo  [FAILED] %~1
-    >>"%LOG%" echo [FAILED] %~1 - %~2
-) else (
-    echo  [SUCCESS] %~1
-    >>"%LOG%" echo [SUCCESS] %~1 - %~2
-)
-exit /b
-
-:InstallStore
-echo.
-echo  ----------------------------------------------------------------
-echo  MICROSOFT STORE APP: %~1
-echo  ----------------------------------------------------------------
-
-where winget >nul 2>&1
-if errorlevel 1 (
-    echo  [ERROR] WinGet is not available.
-    >>"%LOG%" echo [ERROR] %~1 - WinGet unavailable
-    exit /b
-)
-
-winget install --id "%~2" --exact --source msstore --silent --accept-package-agreements --accept-source-agreements
-
-if errorlevel 1 (
-    echo  [FAILED] %~1
-    >>"%LOG%" echo [FAILED] %~1 - Microsoft Store
-) else (
-    echo  [SUCCESS] %~1
-    >>"%LOG%" echo [SUCCESS] %~1 - Microsoft Store
-)
-exit /b
-
-:OpenPage
-echo.
-echo  ----------------------------------------------------------------
-echo  OPENING OFFICIAL PAGE: %~1
-echo  ----------------------------------------------------------------
-
-start "" "%~2"
-echo  [OPENED PAGE] %~1
->>"%LOG%" echo [OPENED PAGE] %~1 - %~2
-exit /b
-
-:InstallOracleJava
-echo.
-echo  ============================================================================
-echo                     ORIGINAL ORACLE JAVA SE JDK 25
-echo  ============================================================================
-echo.
-
-set "JAVA_URL=https://download.oracle.com/java/25/latest/jdk-25_windows-x64_bin.exe"
-set "JAVA_FILE=%TEMP%\Oracle_JDK_25_Windows_x64.exe"
-
-echo  Downloading Oracle JDK 25 Windows x64...
-echo  File size is approximately 185 MB.
-echo.
-
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='Stop'; try { Invoke-WebRequest -Uri '%JAVA_URL%' -OutFile '%JAVA_FILE%'; exit 0 } catch { exit 1 }"
-
-if errorlevel 1 (
-    echo  [FAILED] Oracle Java download failed.
-    >>"%LOG%" echo [FAILED] Oracle Java download
-    exit /b
-)
-
-echo.
-echo  Verifying Oracle digital signature...
-
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=Get-AuthenticodeSignature -FilePath '%JAVA_FILE%'; if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'Oracle') {exit 1} else {exit 0}"
-
-if errorlevel 1 (
-    echo  [FAILED] Signature verification failed.
-    del "%JAVA_FILE%" >nul 2>&1
-    >>"%LOG%" echo [FAILED] Oracle Java signature verification
-    exit /b
-)
-
-echo.
-echo  Oracle signature verified.
-echo  Starting silent installation...
-
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=Start-Process -FilePath '%JAVA_FILE%' -ArgumentList '/s' -Wait -PassThru; exit $p.ExitCode"
-
-if errorlevel 1 (
-    echo  [FAILED] Oracle Java installation failed.
-    >>"%LOG%" echo [FAILED] Oracle Java JDK 25 installation
-) else (
-    echo  [SUCCESS] Oracle Java SE JDK 25 installed.
-    >>"%LOG%" echo [SUCCESS] Oracle Java SE JDK 25
-)
-
-del "%JAVA_FILE%" >nul 2>&1
-exit /b
-
-:CHECK_WINGET
+:MAIN
 cls
 echo.
-echo  ============================================================================
-echo                              WINGET CHECK
-echo  ============================================================================
+echo ==================================================
+echo             IMRANx PC APP INSTALLER
+echo                  VERSION 2.0
+echo ==================================================
+echo.
+echo  [1]  INTERNET ^& BROWSERS
+echo  [2]  AI TOOLS
+echo  [3]  MEDIA ^& VIDEO PLAYERS
+echo  [4]  PROGRAMMING ^& DEVELOPMENT
+echo  [5]  GAMING
+echo  [6]  COMMUNICATION ^& SOCIAL
+echo  [7]  OFFICE ^& PRODUCTIVITY
+echo  [8]  CLOUD STORAGE
+echo  [9]  GRAPHICS ^& DESIGN
+echo  [10] SCREEN RECORDING ^& STREAMING
+echo  [11] KEYBOARD ^& LANGUAGE
+echo  [12] DOWNLOAD ^& ARCHIVE TOOLS
+echo  [13] SECURITY ^& ANTIVIRUS
+echo  [14] SYSTEM UTILITIES
+echo  [15] JAVA ^& RUNTIME
+echo.
+echo --------------------------------------------------
+echo  [90] INSTALL ALL APPS
+echo  [91] UPDATE ALL APPS
+echo  [92] CHECK WINGET
+echo  [93] OPEN INSTALL LOG
+echo.
+echo  [0] EXIT
+echo ==================================================
+set /p "choice=Select Option: "
+
+if "%choice%"=="1" goto BROWSERS
+if "%choice%"=="2" goto AI
+if "%choice%"=="3" goto MEDIA
+if "%choice%"=="4" goto DEV
+if "%choice%"=="5" goto GAMING
+if "%choice%"=="6" goto COMM
+if "%choice%"=="7" goto OFFICE
+if "%choice%"=="8" goto CLOUD
+if "%choice%"=="9" goto GRAPHICS
+if "%choice%"=="10" goto RECORD
+if "%choice%"=="11" goto KEYBOARD
+if "%choice%"=="12" goto ARCHIVE
+if "%choice%"=="13" goto SECURITY
+if "%choice%"=="14" goto SYSTEM
+if "%choice%"=="15" goto JAVA
+if "%choice%"=="90" goto INSTALLALL
+if "%choice%"=="91" goto UPDATEALL
+if "%choice%"=="92" goto CHECK
+if "%choice%"=="93" goto OPENLOG
+if "%choice%"=="0" exit /b
+goto MAIN
+
+:: ==================================================
+:: 1. INTERNET & BROWSERS
+:: ==================================================
+
+:BROWSERS
+cls
+echo.
+echo ========== INTERNET ^& BROWSERS ==========
+echo.
+echo [1] Google Chrome
+echo [2] Mozilla Firefox
+echo [3] Brave Browser
+echo [4] Opera Browser
+echo [5] UC Browser
+echo [6] Samsung Internet
+echo [7] Vivaldi Browser
+echo.
+echo [90] INSTALL ALL AVAILABLE BROWSERS
+echo [91] UPDATE BROWSER APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Google.Chrome "Google Chrome"
+if "%c%"=="2" call :INSTALL Mozilla.Firefox "Mozilla Firefox"
+if "%c%"=="3" call :INSTALL Brave.Brave "Brave Browser"
+if "%c%"=="4" call :INSTALL Opera.Opera "Opera Browser"
+if "%c%"=="5" call :UNAVAILABLE "UC Browser"
+if "%c%"=="6" call :UNAVAILABLE "Samsung Internet"
+if "%c%"=="7" call :INSTALL Vivaldi.Vivaldi "Vivaldi Browser"
+
+if "%c%"=="90" (
+ call :INSTALL Google.Chrome "Google Chrome"
+ call :INSTALL Mozilla.Firefox "Mozilla Firefox"
+ call :INSTALL Brave.Brave "Brave Browser"
+ call :INSTALL Opera.Opera "Opera Browser"
+ call :INSTALL Vivaldi.Vivaldi "Vivaldi Browser"
+)
+if "%c%"=="91" (
+ call :UPDATE Google.Chrome
+ call :UPDATE Mozilla.Firefox
+ call :UPDATE Brave.Brave
+ call :UPDATE Opera.Opera
+ call :UPDATE Vivaldi.Vivaldi
+)
+if "%c%"=="0" goto MAIN
+pause
+goto BROWSERS
+
+:: ==================================================
+:: 2. AI TOOLS
+:: ==================================================
+
+:AI
+cls
+echo.
+echo ========== AI TOOLS ==========
+echo.
+echo [1] ChatGPT
+echo [2] Claude
+echo [3] Google Gemini
+echo [4] DeepSeek
+echo [5] Grok
+echo.
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select AI Tool: "
+
+if "%c%"=="1" start "" "https://chatgpt.com"
+if "%c%"=="2" start "" "https://claude.ai"
+if "%c%"=="3" start "" "https://gemini.google.com"
+if "%c%"=="4" start "" "https://chat.deepseek.com"
+if "%c%"=="5" start "" "https://grok.com"
+if "%c%"=="0" goto MAIN
+pause
+goto AI
+
+:: ==================================================
+:: 3. MEDIA & VIDEO PLAYERS
+:: ==================================================
+
+:MEDIA
+cls
+echo.
+echo ========== MEDIA & VIDEO PLAYERS ==========
+echo.
+echo [1] VLC Media Player
+echo [2] KMPlayer
+echo.
+echo [90] INSTALL ALL MEDIA APPS
+echo [91] UPDATE MEDIA APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL VideoLAN.VLC "VLC Media Player"
+if "%c%"=="2" call :INSTALL PandoraTV.KMPlayer "KMPlayer"
+if "%c%"=="90" (
+ call :INSTALL VideoLAN.VLC "VLC Media Player"
+ call :INSTALL PandoraTV.KMPlayer "KMPlayer"
+)
+if "%c%"=="91" (
+ call :UPDATE VideoLAN.VLC
+ call :UPDATE PandoraTV.KMPlayer
+)
+if "%c%"=="0" goto MAIN
+pause
+goto MEDIA
+
+:: ==================================================
+:: 4. PROGRAMMING & DEVELOPMENT
+:: ==================================================
+
+:DEV
+cls
+echo.
+echo ===== PROGRAMMING & DEVELOPMENT =====
+echo.
+echo [1] Visual Studio Code
+echo [2] Notepad++
+echo [3] GitHub Desktop
+echo [4] Docker Desktop
+echo.
+echo [90] INSTALL ALL DEVELOPMENT APPS
+echo [91] UPDATE DEVELOPMENT APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Microsoft.VisualStudioCode "Visual Studio Code"
+if "%c%"=="2" call :INSTALL Notepad++.Notepad++ "Notepad++"
+if "%c%"=="3" call :INSTALL GitHub.GitHubDesktop "GitHub Desktop"
+if "%c%"=="4" call :INSTALL Docker.DockerDesktop "Docker Desktop"
+if "%c%"=="90" (
+ call :INSTALL Microsoft.VisualStudioCode "Visual Studio Code"
+ call :INSTALL Notepad++.Notepad++ "Notepad++"
+ call :INSTALL GitHub.GitHubDesktop "GitHub Desktop"
+ call :INSTALL Docker.DockerDesktop "Docker Desktop"
+)
+if "%c%"=="91" (
+ call :UPDATE Microsoft.VisualStudioCode
+ call :UPDATE Notepad++.Notepad++
+ call :UPDATE GitHub.GitHubDesktop
+ call :UPDATE Docker.DockerDesktop
+)
+if "%c%"=="0" goto MAIN
+pause
+goto DEV
+
+:: ==================================================
+:: 5. GAMING
+:: ==================================================
+
+:GAMING
+cls
+echo.
+echo ========== GAMING ==========
+echo.
+echo [1] Steam
+echo [2] Epic Games Launcher
+echo [3] Minecraft Launcher
+echo [4] EA App
+echo.
+echo [90] INSTALL ALL GAMING APPS
+echo [91] UPDATE GAMING APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Valve.Steam "Steam"
+if "%c%"=="2" call :INSTALL EpicGames.EpicGamesLauncher "Epic Games Launcher"
+if "%c%"=="3" call :INSTALL Mojang.MinecraftLauncher "Minecraft Launcher"
+if "%c%"=="4" call :INSTALL ElectronicArts.EADesktop "EA App"
+if "%c%"=="90" (
+ call :INSTALL Valve.Steam "Steam"
+ call :INSTALL EpicGames.EpicGamesLauncher "Epic Games Launcher"
+ call :INSTALL Mojang.MinecraftLauncher "Minecraft Launcher"
+ call :INSTALL ElectronicArts.EADesktop "EA App"
+)
+if "%c%"=="91" (
+ call :UPDATE Valve.Steam
+ call :UPDATE EpicGames.EpicGamesLauncher
+ call :UPDATE Mojang.MinecraftLauncher
+ call :UPDATE ElectronicArts.EADesktop
+)
+if "%c%"=="0" goto MAIN
+pause
+goto GAMING
+
+:: ==================================================
+:: 6. COMMUNICATION & SOCIAL
+:: ==================================================
+
+:COMM
+cls
+echo.
+echo ===== COMMUNICATION & SOCIAL =====
+echo.
+echo [1] Discord
+echo [2] Spotify
+echo [3] Telegram
+echo [4] WhatsApp
+echo [5] Zoom
+echo [6] Microsoft Teams
+echo.
+echo [90] INSTALL ALL COMMUNICATION APPS
+echo [91] UPDATE COMMUNICATION APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Discord.Discord "Discord"
+if "%c%"=="2" call :INSTALL Spotify.Spotify "Spotify"
+if "%c%"=="3" call :INSTALL Telegram.TelegramDesktop "Telegram"
+if "%c%"=="4" call :INSTALL WhatsApp.WhatsApp "WhatsApp"
+if "%c%"=="5" call :INSTALL Zoom.Zoom "Zoom"
+if "%c%"=="6" call :INSTALL Microsoft.Teams "Microsoft Teams"
+if "%c%"=="90" (
+ call :INSTALL Discord.Discord "Discord"
+ call :INSTALL Spotify.Spotify "Spotify"
+ call :INSTALL Telegram.TelegramDesktop "Telegram"
+ call :INSTALL WhatsApp.WhatsApp "WhatsApp"
+ call :INSTALL Zoom.Zoom "Zoom"
+ call :INSTALL Microsoft.Teams "Microsoft Teams"
+)
+if "%c%"=="91" (
+ call :UPDATE Discord.Discord
+ call :UPDATE Spotify.Spotify
+ call :UPDATE Telegram.TelegramDesktop
+ call :UPDATE WhatsApp.WhatsApp
+ call :UPDATE Zoom.Zoom
+ call :UPDATE Microsoft.Teams
+)
+if "%c%"=="0" goto MAIN
+pause
+goto COMM
+
+:: ==================================================
+:: 7. OFFICE & PRODUCTIVITY
+:: ==================================================
+
+:OFFICE
+cls
+echo.
+echo ===== OFFICE & PRODUCTIVITY =====
+echo.
+echo [1] LibreOffice
+echo [2] Microsoft Office
+echo [3] Microsoft PowerToys
+echo.
+echo [90] INSTALL ALL OFFICE APPS
+echo [91] UPDATE OFFICE APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL TheDocumentFoundation.LibreOffice "LibreOffice"
+if "%c%"=="2" call :INSTALL Microsoft.Office "Microsoft Office"
+if "%c%"=="3" call :INSTALL Microsoft.PowerToys "Microsoft PowerToys"
+if "%c%"=="90" (
+ call :INSTALL TheDocumentFoundation.LibreOffice "LibreOffice"
+ call :INSTALL Microsoft.Office "Microsoft Office"
+ call :INSTALL Microsoft.PowerToys "Microsoft PowerToys"
+)
+if "%c%"=="91" (
+ call :UPDATE TheDocumentFoundation.LibreOffice
+ call :UPDATE Microsoft.Office
+ call :UPDATE Microsoft.PowerToys
+)
+if "%c%"=="0" goto MAIN
+pause
+goto OFFICE
+
+:: ==================================================
+:: 8. CLOUD STORAGE
+:: ==================================================
+
+:CLOUD
+cls
+echo.
+echo ========== CLOUD STORAGE ==========
+echo.
+echo [1] Google Drive
+echo [2] Dropbox
+echo.
+echo [90] INSTALL ALL CLOUD APPS
+echo [91] UPDATE CLOUD APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Google.Drive "Google Drive"
+if "%c%"=="2" call :INSTALL Dropbox.Dropbox "Dropbox"
+if "%c%"=="90" (
+ call :INSTALL Google.Drive "Google Drive"
+ call :INSTALL Dropbox.Dropbox "Dropbox"
+)
+if "%c%"=="91" (
+ call :UPDATE Google.Drive
+ call :UPDATE Dropbox.Dropbox
+)
+if "%c%"=="0" goto MAIN
+pause
+goto CLOUD
+
+:: ==================================================
+:: 9. GRAPHICS & DESIGN
+:: ==================================================
+
+:GRAPHICS
+cls
+echo.
+echo ========== GRAPHICS & DESIGN ==========
+echo.
+echo [1] GIMP
+echo [2] Blender
+echo [3] Adobe Photoshop 7.0
+echo.
+echo [90] INSTALL ALL GRAPHICS APPS
+echo [91] UPDATE GRAPHICS APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL GIMP.GIMP "GIMP"
+if "%c%"=="2" call :INSTALL BlenderFoundation.Blender "Blender"
+if "%c%"=="3" call :UNAVAILABLE "Adobe Photoshop 7.0"
+if "%c%"=="90" (
+ call :INSTALL GIMP.GIMP "GIMP"
+ call :INSTALL BlenderFoundation.Blender "Blender"
+)
+if "%c%"=="91" (
+ call :UPDATE GIMP.GIMP
+ call :UPDATE BlenderFoundation.Blender
+)
+if "%c%"=="0" goto MAIN
+pause
+goto GRAPHICS
+
+:: ==================================================
+:: 10. SCREEN RECORDING & STREAMING
+:: ==================================================
+
+:RECORD
+cls
+echo.
+echo ===== SCREEN RECORDING & STREAMING =====
+echo.
+echo [1] OBS Studio
+echo [2] ShareX
+echo.
+echo [90] INSTALL ALL RECORDING APPS
+echo [91] UPDATE RECORDING APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL OBSProject.OBSStudio "OBS Studio"
+if "%c%"=="2" call :INSTALL ShareX.ShareX "ShareX"
+if "%c%"=="90" (
+ call :INSTALL OBSProject.OBSStudio "OBS Studio"
+ call :INSTALL ShareX.ShareX "ShareX"
+)
+if "%c%"=="91" (
+ call :UPDATE OBSProject.OBSStudio
+ call :UPDATE ShareX.ShareX
+)
+if "%c%"=="0" goto MAIN
+pause
+goto RECORD
+
+:: ==================================================
+:: 11. KEYBOARD & LANGUAGE
+:: ==================================================
+
+:KEYBOARD
+cls
+echo.
+echo ===== KEYBOARD & LANGUAGE =====
+echo.
+echo [1] Avro Keyboard
+echo [2] Bijoy Bayanno
+echo.
+echo [90] INSTALL ALL KEYBOARD APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL OmicronLab.Avro "Avro Keyboard"
+if "%c%"=="2" call :UNAVAILABLE "Bijoy Bayanno"
+if "%c%"=="90" call :INSTALL OmicronLab.Avro "Avro Keyboard"
+if "%c%"=="0" goto MAIN
+pause
+goto KEYBOARD
+
+:: ==================================================
+:: 12. DOWNLOAD & ARCHIVE TOOLS
+:: ==================================================
+
+:ARCHIVE
+cls
+echo.
+echo ===== DOWNLOAD & ARCHIVE TOOLS =====
+echo.
+echo [1] 7-Zip
+echo [2] WinRAR
+echo.
+echo [90] INSTALL ALL ARCHIVE APPS
+echo [91] UPDATE ARCHIVE APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL 7zip.7zip "7-Zip"
+if "%c%"=="2" call :INSTALL RARLab.WinRAR "WinRAR"
+if "%c%"=="90" (
+ call :INSTALL 7zip.7zip "7-Zip"
+ call :INSTALL RARLab.WinRAR "WinRAR"
+)
+if "%c%"=="91" (
+ call :UPDATE 7zip.7zip
+ call :UPDATE RARLab.WinRAR
+)
+if "%c%"=="0" goto MAIN
+pause
+goto ARCHIVE
+
+:: ==================================================
+:: 13. SECURITY & ANTIVIRUS
+:: ==================================================
+
+:SECURITY
+cls
+echo.
+echo ===== SECURITY & ANTIVIRUS =====
+echo.
+echo [1] Malwarebytes
+echo [2] Avast
+echo [3] AVG
+echo [4] Bitdefender
+echo [5] Kaspersky
+echo [6] ESET
+echo.
+echo [90] INSTALL ALL SECURITY APPS
+echo [91] UPDATE SECURITY APPS
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Malwarebytes.Malwarebytes "Malwarebytes"
+if "%c%"=="2" call :INSTALL Avast.Avast "Avast"
+if "%c%"=="3" call :INSTALL AVG.AVG "AVG"
+if "%c%"=="4" call :INSTALL Bitdefender.Bitdefender "Bitdefender"
+if "%c%"=="5" call :INSTALL Kaspersky.Kaspersky "Kaspersky"
+if "%c%"=="6" call :INSTALL ESET.ESETSecurity "ESET"
+if "%c%"=="90" (
+ call :INSTALL Malwarebytes.Malwarebytes "Malwarebytes"
+ call :INSTALL Avast.Avast "Avast"
+ call :INSTALL AVG.AVG "AVG"
+ call :INSTALL Bitdefender.Bitdefender "Bitdefender"
+ call :INSTALL Kaspersky.Kaspersky "Kaspersky"
+ call :INSTALL ESET.ESETSecurity "ESET"
+)
+if "%c%"=="91" (
+ call :UPDATE Malwarebytes.Malwarebytes
+ call :UPDATE Avast.Avast
+ call :UPDATE AVG.AVG
+ call :UPDATE Bitdefender.Bitdefender
+ call :UPDATE Kaspersky.Kaspersky
+ call :UPDATE ESET.ESETSecurity
+)
+if "%c%"=="0" goto MAIN
+pause
+goto SECURITY
+
+:: ==================================================
+:: 14. SYSTEM UTILITIES
+:: ==================================================
+
+:SYSTEM
+cls
+echo.
+echo ========== SYSTEM UTILITIES ==========
+echo.
+echo [1] Microsoft PowerToys
+echo [2] Docker Desktop
+echo.
+echo [90] INSTALL ALL SYSTEM UTILITIES
+echo [91] UPDATE SYSTEM UTILITIES
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Microsoft.PowerToys "Microsoft PowerToys"
+if "%c%"=="2" call :INSTALL Docker.DockerDesktop "Docker Desktop"
+if "%c%"=="90" (
+ call :INSTALL Microsoft.PowerToys "Microsoft PowerToys"
+ call :INSTALL Docker.DockerDesktop "Docker Desktop"
+)
+if "%c%"=="91" (
+ call :UPDATE Microsoft.PowerToys
+ call :UPDATE Docker.DockerDesktop
+)
+if "%c%"=="0" goto MAIN
+pause
+goto SYSTEM
+
+:: ==================================================
+:: 15. JAVA & RUNTIME
+:: ==================================================
+
+:JAVA
+cls
+echo.
+echo ========== JAVA & RUNTIME ==========
+echo.
+echo [1] Oracle Java SE JDK 25
+echo.
+echo [90] INSTALL ORACLE JAVA
+echo [0] BACK TO MAIN MENU
+echo.
+set /p "c=Select Software: "
+
+if "%c%"=="1" call :INSTALL Oracle.JDK.25 "Oracle Java SE JDK 25"
+if "%c%"=="90" call :INSTALL Oracle.JDK.25 "Oracle Java SE JDK 25"
+if "%c%"=="0" goto MAIN
+pause
+goto JAVA
+
+:: ==================================================
+:: INSTALL ALL APPS
+:: ==================================================
+
+:INSTALLALL
+cls
+echo.
+echo ================================================
+echo             INSTALLING ALL APPS
+echo ================================================
 echo.
 
-where winget >nul 2>&1
-if errorlevel 1 (
-    echo  WinGet is not installed or unavailable.
-    echo  Install Microsoft App Installer from Microsoft Store.
-) else (
-    echo  WinGet is available.
-    winget --version
-)
+call :INSTALL Google.Chrome "Google Chrome"
+call :INSTALL Mozilla.Firefox "Mozilla Firefox"
+call :INSTALL Brave.Brave "Brave Browser"
+call :INSTALL Opera.Opera "Opera Browser"
+call :INSTALL Vivaldi.Vivaldi "Vivaldi Browser"
 
+call :INSTALL VideoLAN.VLC "VLC Media Player"
+call :INSTALL PandoraTV.KMPlayer "KMPlayer"
+
+call :INSTALL Microsoft.VisualStudioCode "Visual Studio Code"
+call :INSTALL Notepad++.Notepad++ "Notepad++"
+call :INSTALL GitHub.GitHubDesktop "GitHub Desktop"
+call :INSTALL Docker.DockerDesktop "Docker Desktop"
+
+call :INSTALL Valve.Steam "Steam"
+call :INSTALL EpicGames.EpicGamesLauncher "Epic Games Launcher"
+call :INSTALL Mojang.MinecraftLauncher "Minecraft Launcher"
+call :INSTALL ElectronicArts.EADesktop "EA App"
+
+call :INSTALL Discord.Discord "Discord"
+call :INSTALL Spotify.Spotify "Spotify"
+call :INSTALL Telegram.TelegramDesktop "Telegram"
+call :INSTALL WhatsApp.WhatsApp "WhatsApp"
+call :INSTALL Zoom.Zoom "Zoom"
+call :INSTALL Microsoft.Teams "Microsoft Teams"
+
+call :INSTALL TheDocumentFoundation.LibreOffice "LibreOffice"
+call :INSTALL Microsoft.Office "Microsoft Office"
+call :INSTALL Microsoft.PowerToys "Microsoft PowerToys"
+
+call :INSTALL Google.Drive "Google Drive"
+call :INSTALL Dropbox.Dropbox "Dropbox"
+
+call :INSTALL GIMP.GIMP "GIMP"
+call :INSTALL BlenderFoundation.Blender "Blender"
+
+call :INSTALL OBSProject.OBSStudio "OBS Studio"
+call :INSTALL ShareX.ShareX "ShareX"
+
+call :INSTALL OmicronLab.Avro "Avro Keyboard"
+
+call :INSTALL 7zip.7zip "7-Zip"
+call :INSTALL RARLab.WinRAR "WinRAR"
+
+call :INSTALL Malwarebytes.Malwarebytes "Malwarebytes"
+call :INSTALL Avast.Avast "Avast"
+call :INSTALL AVG.AVG "AVG"
+call :INSTALL Bitdefender.Bitdefender "Bitdefender"
+call :INSTALL Kaspersky.Kaspersky "Kaspersky"
+call :INSTALL ESET.ESETSecurity "ESET"
+
+call :INSTALL Oracle.JDK.25 "Oracle Java SE JDK 25"
+
+echo.
+echo ================================================
+echo          INSTALL ALL PROCESS FINISHED
+echo ================================================
+pause
+goto MAIN
+
+:: ==================================================
+:: UPDATE ALL APPS
+:: ==================================================
+
+:UPDATEALL
+cls
+echo.
+echo ================================================
+echo                UPDATE ALL APPS
+echo ================================================
+echo.
+echo Checking for available package updates...
+echo.
+winget upgrade --all --silent --accept-package-agreements --accept-source-agreements
+echo.
+echo ================================================
+echo              UPDATE PROCESS FINISHED
+echo ================================================
+echo.
+echo Some apps may require their own updater.
+pause
+goto MAIN
+
+:: ==================================================
+:: INSTALL FUNCTION
+:: ==================================================
+
+:INSTALL
+echo.
+echo ------------------------------------------------
+echo Installing: %~2
+echo ------------------------------------------------
+echo [%date% %time%] INSTALL %~2 >> "%LOG%"
+
+winget install --id "%~1" -e --silent --accept-package-agreements --accept-source-agreements
+
+if errorlevel 1 (
+ echo [FAILED] %~2
+ echo [%date% %time%] FAILED %~2 >> "%LOG%"
+) else (
+ echo [SUCCESS] %~2
+ echo [%date% %time%] SUCCESS %~2 >> "%LOG%"
+)
+exit /b
+
+:: ==================================================
+:: UPDATE FUNCTION
+:: ==================================================
+
+:UPDATE
+echo.
+echo Updating: %~1
+echo [%date% %time%] UPDATE %~1 >> "%LOG%"
+
+winget upgrade --id "%~1" -e --silent --accept-package-agreements --accept-source-agreements
+
+if errorlevel 1 (
+ echo [INFO] No applicable update or package unavailable.
+) else (
+ echo [SUCCESS] Update command completed.
+)
+exit /b
+
+:: ==================================================
+:: UNAVAILABLE SOFTWARE
+:: ==================================================
+
+:UNAVAILABLE
+echo.
+echo ------------------------------------------------
+echo %~1
+echo ------------------------------------------------
+echo [NOTICE] A verified Windows Winget package
+echo is not configured for this software.
+echo Please check the official publisher website.
+echo [%date% %time%] NOT CONFIGURED: %~1 >> "%LOG%"
+exit /b
+
+:: ==================================================
+:: CHECK WINGET
+:: ==================================================
+
+:CHECK
+cls
+echo.
+echo ========== WINGET INFORMATION ==========
+echo.
+winget --version
+echo.
+winget source list
 echo.
 pause
-goto START
+goto MAIN
 
-:OPEN_LOG
+:: ==================================================
+:: OPEN INSTALL LOG
+:: ==================================================
+
+:OPENLOG
 if exist "%LOG%" (
-    start "" notepad.exe "%LOG%"
+ start "" notepad.exe "%LOG%"
 ) else (
-    echo  No installation log found.
-    pause
+ echo No installation log found yet.
+ pause
 )
-goto START
-
-:EXIT
-cls
-echo.
-echo  ============================================================================
-echo                    THANK YOU FOR USING IMRANx
-echo                        PC APP INSTALLER
-echo  ============================================================================
-echo.
-timeout /t 2 >nul
-exit /b
+goto MAIN
